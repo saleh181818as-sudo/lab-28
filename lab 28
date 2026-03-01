@@ -1,0 +1,13 @@
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+a = pd.read_csv("day28_groupby.csv")
+
+b = a.groupby(["region", "segment"])[["sales"]].agg(["mean", "count", "std"])
+print(b)
+c = a.groupby("region")["sales"].mean().reset_index()
+
+plt.figure()
+sns.barplot(x="region", y="sales", data=c)
+plt.show()
